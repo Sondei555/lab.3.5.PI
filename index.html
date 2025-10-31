@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Завдання 5 — Арифметичний тест</title>
+<script>
+let correct = 0, total = 0, a, b, op, ans;
+
+function nextTask() {
+  const ops = ["+", "-", "*", "/"];
+  a = Math.floor(Math.random() * 10);
+  b = Math.floor(Math.random() * 10);
+  op = ops[Math.floor(Math.random() * ops.length)];
+  if (op === "/" && b === 0) b = 1;
+  document.getElementById("question").innerText = `${a} ${op} ${b} = ?`;
+  document.getElementById("answer").value = "";
+  document.getElementById("result").innerText = "";
+}
+
+function checkAnswer() {
+  total++;
+  switch (op) {
+    case "+": ans = a + b; break;
+    case "-": ans = a - b; break;
+    case "*": ans = a * b; break;
+    case "/": ans = parseFloat((a / b).toFixed(2)); break;
+  }
+  let user = parseFloat(document.getElementById("answer").value);
+  if (user === ans) {
+    correct++;
+    document.getElementById("result").innerText = "✅ Правильно!";
+  } else {
+    document.getElementById("result").innerText = `❌ Помилка, правильна відповідь: ${ans}`;
+  }
+  document.getElementById("score").innerText =
+    `Рахунок: ${correct}/${total} (${Math.round((correct/total)*100)}%)`;
+}
+</script>
+</head>
+<body onload="nextTask()">
+<h2>Арифметичний тест</h2>
+<p id="score">Рахунок: 0/0</p>
+<p id="question"></p>
+<input type="text" id="answer">
+<button onclick="checkAnswer()">Перевірити</button>
+<button onclick="nextTask()">Наступне завдання</button>
+<p id="result"></p>
+</body>
+</html>
